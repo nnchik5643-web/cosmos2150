@@ -1,0 +1,409 @@
+<proxima.html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проксима Центавра b | Cosmos 2150</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-purple: #bc13fe;
+            --deep-space: #050508;
+            --star-white: #e0e6ed;
+            --glass: rgba(255, 255, 255, 0.03);
+            --proxima-gold: #ffd700;
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: var(--deep-space);
+            color: var(--star-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 8, 0.8);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--star-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--proxima-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--proxima-gold);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.important-link {
+            color: var(--neon-purple);
+            font-weight: 700;
+        }
+
+        .nav-links a.important-link::after {
+            background: var(--neon-purple);
+        }
+
+        .nav-links a.important-link:hover {
+            color: var(--neon-purple);
+            text-shadow: 0 0 10px rgba(188, 19, 254, 0.5);
+        }
+
+        .hero {
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(to bottom, rgba(255, 215, 0, 0.1), transparent);
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            padding: 2rem;
+        }
+
+        .planet-icon {
+            font-size: 8rem;
+            margin-bottom: 1rem;
+            display: block;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            color: var(--proxima-gold);
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+            color: #a0aec0;
+        }
+
+        .content {
+            padding: 4rem 5%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-card {
+            background: var(--glass);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            border-color: var(--proxima-gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.1);
+        }
+
+        .info-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--proxima-gold);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .info-card p {
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+
+        .description {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .description h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--proxima-gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        .description p {
+            color: #cbd5e1;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 2px solid var(--proxima-gold);
+            color: var(--proxima-gold);
+            font-family: 'Orbitron', sans-serif;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: var(--proxima-gold);
+            color: var(--deep-space);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .disclaimer-section {
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 2rem 5%;
+            text-align: center;
+        }
+
+        .disclaimer-box {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+            border-left: 3px solid var(--neon-purple);
+        }
+
+        .disclaimer-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            color: var(--neon-purple);
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .disclaimer-text {
+            font-size: 0.75rem;
+            line-height: 1.8;
+            color: #475569;
+            font-style: italic;
+        }
+
+        footer {
+            padding: 2rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                height: 50vh;
+            }
+            
+            .planet-icon {
+                font-size: 5rem;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--deep-space);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--proxima-gold), var(--neon-purple));
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <nav>
+        <a href="index.html" class="logo">Cosmos 2150</a>
+        <ul class="nav-links">
+            <li><a href="index.html#destinations">Напрямки</a></li>
+            <li><a href="index.html#timeline">Таймлайн</a></li>
+            <li><a href="index.html#technology">Технології</a></li>
+            <li><a href="#disclaimer" class="important-link">Важливо!</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="planet-icon">🌌</span>
+            <h1>Проксима Центавра b</h1>
+            <p>Найближча до Землі екзопланета у зоні проживання зірки</p>
+        </div>
+    </section>
+
+    <section class="content">
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>🚀 Відстань від Землі</h3>
+                <p>4.2 світлових роки</p>
+            </div>
+            <div class="info-card">
+                <h3>⏱️ Час польоту</h3>
+                <p>2 місяці (квантовий стрибок)</p>
+            </div>
+            <div class="info-card">
+                <h3>💰 Вартість туру</h3>
+                <p>від $2,000,000</p>
+            </div>
+            <div class="info-card">
+                <h3>🌅 Особливість</h3>
+                <p>3 сонця на небі</p>
+            </div>
+        </div>
+
+        <div class="description">
+            <h2>🌍 Опис планети</h2>
+            <p>Проксима Центавра b — екзопланета у системі Проксима Центавра, найближчої до Сонця зоряної системи. Планета знаходиться у зоні проживання, що дозволяє існування води у рідкому стані на поверхні.</p>
+            <p>Особливістю є вид на небо: через потрійну зоряну систему (Альфа Центавра A, B та Проксима) на небі одночасно видно три сонця різних кольорів та розмірів.</p>
+            <p>Туристичні атракції: спостереження за червоним карликом Проксима, піщані пляжі з червоним піском, гравітаційні аномалії через вплив трьох зірок.</p>
+        </div>
+
+        <div class="description">
+            <h2>⚠️ Інформація для мандрівників</h2>
+            <p>Обов'язкова медична комісія для квантового стрибка. Тривалість перебування обмежена 14 днями через космічне випромінювання. Рекомендовано страхування на випадок тимчасових парадоксів.</p>
+        </div>
+
+        <center>
+            <a href="index.html" class="back-link">← Повернутися до всіх напрямків</a>
+        </center>
+    </section>
+
+    <section class="disclaimer-section" id="disclaimer">
+        <div class="disclaimer-box">
+            <div class="disclaimer-title">⚠️ Важлива Інформація / Disclaimer</div>
+            <div class="disclaimer-text">
+                Цей вебсайт є вигаданим художнім проєктом та має виключно розважальну мету. Усі згадані технології (квантові двигуни, міжзоряні подорожі, контакт з іншими цивілізаціями) є фантастичними концепціями та не існують у реальності станом на 2026 рік. Ціни на квитки, дати подорожей та характеристики планет вигадані та не несуть жодного комерційного, наукового чи повчального умислу. Жодна інформація на цьому сайті не є рекламою реальних послуг чи закликом до дій. Усі співпадіння з реальними космічними агентствами є випадковими. Дякуємо за розуміння та гарної подорожі у світі уяви! 🚀
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2150 Cosmos Travel Agency. Всі права захищені по всій галактиці.</p>
+    </footer>
+
+    <script>
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 200;
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+        createStars();
+    </script>
+</body>
+</html>

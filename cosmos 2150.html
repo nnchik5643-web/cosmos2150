@@ -1,0 +1,1139 @@
+<cosmos 2150.html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmos 2150 | Майбутнє космічних подорожей</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-purple: #bc13fe;
+            --deep-space: #050508;
+            --star-white: #e0e6ed;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: var(--deep-space);
+            color: var(--star-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Starfield Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 8, 0.8);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--star-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-blue);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Highlight style for Important link */
+        .nav-links a.important-link {
+            color: var(--neon-purple);
+            font-weight: 700;
+        }
+
+        .nav-links a.important-link::after {
+            background: var(--neon-purple);
+        }
+
+        .nav-links a.important-link:hover {
+            color: var(--neon-purple);
+            text-shadow: 0 0 10px rgba(188, 19, 254, 0.5);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #fff 0%, var(--neon-blue) 50%, var(--neon-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px rgba(0, 243, 255, 0.3)); }
+            to { filter: drop-shadow(0 0 40px rgba(188, 19, 254, 0.5)); }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            opacity: 0.9;
+            color: #a0aec0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: transparent;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            text-decoration: none;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 243, 255, 0.4), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            background: var(--neon-blue);
+            color: var(--deep-space);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Floating Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--neon-purple);
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: var(--neon-blue);
+            bottom: 20%;
+            right: 10%;
+            animation-delay: -5s;
+        }
+
+        .orb-3 {
+            width: 250px;
+            height: 250px;
+            background: #ff006e;
+            top: 50%;
+            right: 30%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* Destinations Section */
+        .destinations {
+            padding: 8rem 5%;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            display: block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .destination-card {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .destination-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(188, 19, 254, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 243, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 243, 255, 0.1);
+        }
+
+        .destination-card:hover::before {
+            opacity: 1;
+        }
+
+        .planet-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .destination-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--neon-blue);
+        }
+
+        .destination-card p {
+            color: #94a3b8;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .travel-info {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .info-item {
+            text-align: center;
+        }
+
+        .info-label {
+            display: block;
+            color: #64748b;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-value {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-purple);
+            font-weight: 700;
+        }
+
+        /* Interactive Timeline */
+        .timeline-section {
+            padding: 8rem 5%;
+            background: linear-gradient(to bottom, transparent, rgba(0, 243, 255, 0.03), transparent);
+        }
+
+        .timeline {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--neon-blue), var(--neon-purple));
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 4rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-content {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 400px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            border-color: var(--neon-blue);
+            transform: scale(1.05);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: 2rem;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 2rem;
+        }
+
+        .timeline-date {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--deep-space);
+            border: 3px solid var(--neon-blue);
+            border-radius: 50%;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+        }
+
+        /* Technology Section */
+        .technology-section {
+            padding: 8rem 5%;
+            background: linear-gradient(to bottom, rgba(0, 243, 255, 0.03), transparent);
+            position: relative;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .tech-card {
+            background: var(--glass);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .tech-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 243, 255, 0.1), rgba(188, 19, 254, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 243, 255, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 243, 255, 0.15);
+        }
+
+        .tech-card:hover::before {
+            opacity: 1;
+        }
+
+        .tech-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .tech-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--neon-blue);
+        }
+
+        .tech-card p {
+            color: #94a3b8;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .tech-specs {
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tech-specs span {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: rgba(0, 243, 255, 0.1);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--neon-blue);
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Newsletter Section - Centered Title */
+        .newsletter {
+            padding: 6rem 5% 3rem;
+            text-align: center;
+        }
+
+        .newsletter-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .newsletter-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+        }
+
+        /* Destinations Anchor Section */
+        .destinations-anchor {
+            padding: 4rem 5%;
+            text-align: center;
+            background: linear-gradient(to bottom, transparent, rgba(188, 19, 254, 0.05), transparent);
+        }
+
+        .destinations-anchor-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--neon-purple);
+        }
+
+        .anchor-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .anchor-link {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px;
+            color: var(--star-white);
+            text-decoration: none;
+            font-family: 'Exo 2', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .anchor-link:hover {
+            background: var(--neon-purple);
+            border-color: var(--neon-purple);
+            color: var(--deep-space);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(188, 19, 254, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 5%;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--star-white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background: var(--neon-blue);
+            border-color: var(--neon-blue);
+            color: var(--deep-space);
+            transform: translateY(-3px);
+        }
+
+        /* Disclaimer Section */
+        .disclaimer-section {
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 2rem 5%;
+            text-align: center;
+        }
+
+        .disclaimer-box {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+            border-left: 3px solid var(--neon-purple);
+        }
+
+        .disclaimer-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            color: var(--neon-purple);
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .disclaimer-text {
+            font-size: 0.75rem;
+            line-height: 1.8;
+            color: #475569;
+            font-style: italic;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 60px;
+                padding-right: 0;
+            }
+            
+            .timeline-item:nth-child(even) .timeline-content,
+            .timeline-item:nth-child(odd) .timeline-content {
+                margin-left: 0;
+                margin-right: 0;
+            }
+            
+            .timeline-dot {
+                left: 20px;
+                transform: none;
+            }
+
+            .newsletter-title {
+                font-size: 1.8rem;
+            }
+
+            .disclaimer-text {
+                font-size: 0.7rem;
+            }
+
+            .anchor-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--deep-space);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--neon-blue), var(--neon-purple));
+            border-radius: 5px;
+        }
+
+        /* Loading Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Starfield Background -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Cosmos 2150</div>
+        <ul class="nav-links">
+            <li><a href="#destinations">Напрямки</a></li>
+            <li><a href="#timeline">Таймлайн</a></li>
+            <li><a href="#technology">Технології</a></li>
+            <li><a href="#disclaimer" class="important-link">Важливо!</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        
+        <div class="hero-content">
+            <h1>Межі Всесвіту<br>Чекають на Тебе</h1>
+            <p>Здійсніть подорож своєї мрії у 2150 році. Від Марса до галактики Андромеди — відкрийте нові світи разом із найпередовішими технологіями людства.</p>
+            <a href="#destinations" class="cta-button">Розпочати подорож</a>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section class="destinations" id="destinations">
+        <h2 class="section-title fade-in">Популярні Напрямки</h2>
+        
+        <div class="destinations-grid">
+            <a href="mars.html" class="destination-card fade-in">
+                <span class="planet-icon">🔴</span>
+                <h3>Марс — Червона Планета</h3>
+                <p>Перша колонізована планета з містами під куполами, Олімпус Монс та Велика каньйон системи. Ідеально для екстремального туризму.</p>
+                <div class="travel-info">
+                    <div class="info-item">
+                        <span class="info-label">Відстань</span>
+                        <span class="info-value">225 млн км</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Час польоту</span>
+                        <span class="info-value">3 дні</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Ціна</span>
+                        <span class="info-value">$50K</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="titan.html" class="destination-card fade-in">
+                <span class="planet-icon">🪐</span>
+                <h3>Титан — Супутник Сатурна</h3>
+                <p>Єдине місце поза Землею з рідкими океанами метану та етану. Крижані пляжі, метанові дощі та гірські хребти з водяного льоду.</p>
+                <div class="travel-info">
+                    <div class="info-item">
+                        <span class="info-label">Відстань</span>
+                        <span class="info-value">1.4 млрд км</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Час польоту</span>
+                        <span class="info-value">2 тижні</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Ціна</span>
+                        <span class="info-value">$250K</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="proxima.html" class="destination-card fade-in">
+                <span class="planet-icon">🌌</span>
+                <h3>Проксима Центавра b</h3>
+                <p>Найближча екзопланета у зоні проживання з чотирма сонцями на небі. Ексклюзивний тур з використанням квантового стрибка.</p>
+                <div class="travel-info">
+                    <div class="info-item">
+                        <span class="info-label">Відстань</span>
+                        <span class="info-value">4.2 св. роки</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Час польоту</span>
+                        <span class="info-value">2 місяці</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Ціна</span>
+                        <span class="info-value">$2M</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="moon.html" class="destination-card fade-in">
+                <span class="planet-icon">🌑</span>
+                <h3>Темна Сторона Місяця</h3>
+                <p>Радіотелескопи, бази на зворотному боці та перший готель з видом на Землю. Класика космічного туризму.</p>
+                <div class="travel-info">
+                    <div class="info-item">
+                        <span class="info-label">Відстань</span>
+                        <span class="info-value">384,400 км</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Час польоту</span>
+                        <span class="info-value">2 години</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Ціна</span>
+                        <span class="info-value">$5K</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="kuiper.html" class="destination-card fade-in">
+                <span class="planet-icon">☄️</span>
+                <h3>Пояс Койпера</h3>
+                <p>Експедиція до карликових планет, комет та льодових гігантів. Для справжніх першопрохідців та шукачів пригод.</p>
+                <div class="travel-info">
+                    <div class="info-item">
+                        <span class="info-label">Відстань</span>
+                        <span class="info-value">7.5 млрд км</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Час польоту</span>
+                        <span class="info-value">1 місяць</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Ціна</span>
+                        <span class="info-value">$800K</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="galactic-center.html" class="destination-card fade-in">
+                <span class="planet-icon">🌀</span>
+                <h3>Центр Галактики</h3>
+                <p>Найекстремальніша подорож — спостереження за надмасивною чорною дірою Стрілець А*. Тільки для підготовлених мандрівників.</p>
+                <div class="travel-info">
+                    <div class="info-item">
+                        <span class="info-label">Відстань</span>
+                        <span class="info-value">26,000 св. років</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Час польоту</span>
+                        <span class="info-value">6 місяців</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Ціна</span>
+                        <span class="info-value">$10M</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="timeline">
+        <h2 class="section-title fade-in">Історія Колонізації</h2>
+        
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-date">2030</div>
+                    <h3>Перша База на Місяці</h3>
+                    <p>Artemis Base Camp стає постійним поселенням для 12 астронавтів.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-date">2045</div>
+                    <h3>Марсіанське Місто Нова-Афіна</h3>
+                    <p>Перше місто на Марсі з населенням 1000 осіб під куполом.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-date">2080</div>
+                    <h3>Квантовий Двигун</h3>
+                    <p>Винахід двигуна на основі кривини простору-часу.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-date">2100</div>
+                    <h3>Перший Контакт</h3>
+                    <p>Встановлення зв'язку з цивілізацією з сузір'я Лебедя.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <div class="timeline-date">2150</div>
+                    <h3>Ера Міжзоряних Подорожей</h3>
+                    <p>Щоденні рейси до сусідніх зоряних систем стають реальністю.</p>
+                </div>
+                <div class="timeline-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section class="technology-section" id="technology">
+        <h2 class="section-title fade-in">Технології Подорожей</h2>
+        
+        <div class="tech-grid">
+            <div class="tech-card fade-in">
+                <span class="tech-icon">⚛️</span>
+                <h3>Квантовий Двигун Альказар</h3>
+                <p>Революційна технологія стиснення простору-часу, що дозволяє подолувати міжзоряні відстані за лічені місяці замість століть. Використовує енергію вакууму для створення хвильових тунелів.</p>
+                <div class="tech-specs">
+                    <span>Швидкість: 10с</span>
+                    <span>Дальність: 50 св. років</span>
+                    <span>Ефективність: 99.9%</span>
+                </div>
+            </div>
+
+            <div class="tech-card fade-in">
+                <span class="tech-icon">🛡️</span>
+                <h3>Нано-Щити Екранус</h3>
+                <p>Адаптивні енергетичні щити з графеново-квантової піни, що захищають корабель від мікрометеоритів, космічного випромінювання та частинок міжзоряного пилу зі швидкістю 0.3с.</p>
+                <div class="tech-specs">
+                    <span>Міцність: 100 ГПа</span>
+                    <span>Регенерація: 5 сек</span>
+                    <span>Температура: -270°C</span>
+                </div>
+            </div>
+
+            <div class="tech-card fade-in">
+                <span class="tech-icon">🧬</span>
+                <h3>Гіпер-Кріосон Сомнус</h3>
+                <p>Медична технологія контрольованої анабіозу, що дозволяє пасажирам "спати" під час довгих польотів без втрати м'язової маси та когнітивних функцій. Включає нейроінтерфейс для віртуальних снів.</p>
+                <div class="tech-specs">
+                    <span>Тривалість: 50 років</span>
+                    <span>Безпека: 99.99%</span>
+                    <span>Пробудження: 2 год</span>
+                </div>
+            </div>
+
+            <div class="tech-card fade-in">
+                <span class="tech-icon">🌐</span>
+                <h3>Гравітаційні Кільця Гайя</h3>
+                <p>Система штучної гравітації на основі обертання з модульованим прискоренням від 0 до 1.5G. Запобігає атрофії кісток та м'язів під час тривалих перельотів у безвагомості.</p>
+                <div class="tech-specs">
+                    <span>Діапазон: 0-1.5G</span>
+                    <span>Діаметр: 200 м</span>
+                    <span>Енергія: сонячна</span>
+                </div>
+            </div>
+
+            <div class="tech-card fade-in">
+                <span class="tech-icon">🧠</span>
+                <h3>Нейро-Пілот Ікар</h3>
+                <p>Інтерфейс прямого з'єднання мозку з кораблем, що дозволяє пілоту керувати судном силою думки з затримкою менше 1 мс. Включає захист від кібер-атак квантовим шифруванням.</p>
+                <div class="tech-specs">
+                    <span>Затримка: 0.8 мс</span>
+                    <span>Точність: 99.999%</span>
+                    <span>Захист: квантовий</span>
+                </div>
+            </div>
+
+            <div class="tech-card fade-in">
+                <span class="tech-icon">♻️</span>
+                <h3>Біо-Регенератор Фенікс</h3>
+                <p>Замкнена екосистема життєзабезпечення, що переробляє 99.8% відходів у чисту воду, їжу та кисень. Використовує генно-модифіковані водорості та бактерії для підтримки балансу.</p>
+                <div class="tech-specs">
+                    <span>Ефективність: 99.8%</span>
+                    <span>Термін: 100 років</span>
+                    <span>Їжа: синтетична</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section - Centered -->
+    <section class="newsletter" id="contact">
+        <h2 class="newsletter-title fade-in">Отримайте Квиток у Майбутнє</h2>
+    </section>
+
+    <!-- Destinations Anchor Section -->
+    <section class="destinations-anchor" id="destinations-anchor">
+        <h3 class="destinations-anchor-title fade-in">Оберіть Свій Напрямок</h3>
+        <div class="anchor-links">
+            <a href="mars.html" class="anchor-link">🔴 Марс</a>
+            <a href="titan.html" class="anchor-link">🪐 Титан</a>
+            <a href="proxima.html" class="anchor-link">🌌 Проксима Центавра b</a>
+            <a href="moon.html" class="anchor-link">🌑 Темна Сторона Місяця</a>
+            <a href="kuiper.html" class="anchor-link">☄️ Пояс Койпера</a>
+            <a href="galactic-center.html" class="anchor-link">🌀 Центр Галактики</a>
+        </div>
+    </section>
+
+    <!-- Disclaimer Section -->
+    <section class="disclaimer-section" id="disclaimer">
+        <div class="disclaimer-box">
+            <div class="disclaimer-title">⚠️ Важлива Інформація / Disclaimer</div>
+            <div class="disclaimer-text">
+                Цей вебсайт є вигаданим художнім проєктом та має виключно розважальну мету. Усі згадані технології (квантові двигуни, міжзоряні подорожі, контакт з іншими цивілізаціями) є фантастичними концепціями та не існують у реальності станом на 2026 рік. Ціни на квитки, дати подорожей та характеристики планет вигадані та не несуть жодного комерційного, наукового чи повчального умислу. Жодна інформація на цьому сайті не є рекламою реальних послуг чи закликом до дій. Усі співпадіння з реальними космічними агентствами є випадковими. Дякуємо за розуміння та гарної подорожі у світі уяви! 🚀
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="#">📡</a>
+            <a href="#">🚀</a>
+            <a href="#">🛸</a>
+            <a href="#">🌟</a>
+        </div>
+        <p>&copy; 2150 Cosmos Travel Agency. Всі права захищені по всій галактиці.</p>
+        <p style="margin-top: 1rem; font-size: 0.8rem;">Зроблено з 💙 у Міжзоряному просторі</p>
+    </footer>
+
+    <script>
+        // Generate Stars
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 200;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.width = Math.random() * 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Intersection Observer for Fade-in Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach((el) => observer.observe(el));
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Parallax Effect for Orbs
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const orbs = document.querySelectorAll('.orb');
+            orbs.forEach((orb, index) => {
+                const speed = 0.5 + (index * 0.2);
+                orb.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Initialize
+        createStars();
+
+        // Dynamic Year Counter Effect
+        let count = 2024;
+        const targetYear = 2150;
+        const yearElement = document.querySelector('.logo');
+        
+        function updateYear() {
+            if (count < targetYear) {
+                count++;
+                yearElement.textContent = `Cosmos ${count}`;
+                setTimeout(updateYear, 20);
+            }
+        }
+        
+        // Start counter after page load
+        setTimeout(updateYear, 1000);
+    </script>
+</body>
+</html>
